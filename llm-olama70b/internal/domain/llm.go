@@ -4,6 +4,7 @@ import "context"
 
 // ChatRequest adalah payload request dari client kita
 type ChatRequest struct {
+	Model  string `json:"model"`
 	Prompt string `json:"prompt"`
 }
 

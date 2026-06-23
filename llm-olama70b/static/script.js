@@ -40,6 +40,8 @@ document.addEventListener('DOMContentLoaded', () => {
         setLoadingState(true);
         const typingIndicator = appendTypingIndicator();
 
+        const selectedModel = document.getElementById('model-selector').value;
+
         try {
             // Kita memanggil API kita sendiri (path relatif /api/chat)
             const response = await fetch('/api/chat', {
@@ -47,7 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ prompt: prompt })
+                body: JSON.stringify({ 
+                    prompt: prompt,
+                    model: selectedModel
+                })
             });
 
             if (!response.ok) {

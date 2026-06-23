@@ -18,10 +18,14 @@ func NewLLMUsecase(repo domain.LLMRepository) domain.LLMUsecase {
 }
 
 func (u *usecase) Chat(ctx context.Context, req *domain.ChatRequest) (*domain.ChatResponse, error) {
-	// Menentukan target model secara internal di sisi business logic
-	// Kita set default menggunakan model yang ada pada docker VM: dolphin-llama3:70b
+	// Menentukan target model secara dinamis dari request
+	targetModel := req.Model
+	if targetModel == "" {
+		targetModel = "dolphin-llama3:8b" // Default ke model yang cepat jika kosong
+	}
+
 	ollamaReq := &domain.OllamaRequest{
-		Model:  "dolphin-llama3:70b",
+		Model:  targetModel,
 		Prompt: req.Prompt,
 		Stream: false,
 	}
