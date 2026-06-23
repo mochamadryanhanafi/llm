@@ -14,7 +14,7 @@ import (
 func main() {
 	// === 1. Konfigurasi ===
 	// Ganti IP ini dengan IP Publik atau Private dari VM Oracle Anda
-	vmIP := "YOUR_ORACLE_VM_IP"
+	vmIP := "127.0.0.1"
 	ollamaBaseURL := fmt.Sprintf("http://%s:11434", vmIP)
 
 	// === 2. Infrastruktur ===
