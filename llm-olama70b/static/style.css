@@ -84,30 +84,31 @@ h1 {
 
 /* Model Selector */
 .model-selector-container {
-    margin-top: 1rem;
+    padding: 0 0.5rem 0.25rem 0.5rem;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
 }
 
-.model-selector {
-    background: rgba(30, 41, 59, 0.4);
-    color: var(--text-primary);
-    border: 1px solid var(--glass-border);
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
+.model-selector.bottom-selector {
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    padding: 0;
+    border-radius: 0;
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 500;
     outline: none;
     cursor: pointer;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transition: border-color 0.3s, box-shadow 0.3s;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transition: color 0.2s;
 }
 
-.model-selector:hover, .model-selector:focus {
-    border-color: rgba(59, 130, 246, 0.5);
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.2);
+.model-selector.bottom-selector:hover, .model-selector.bottom-selector:focus {
+    color: var(--text-primary);
+    box-shadow: none;
+    border: none;
 }
 
 .model-selector option {
@@ -228,8 +229,14 @@ h1 {
     gap: 0.75rem;
 }
 
-.prompt-input {
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
     flex: 1;
+}
+
+.prompt-input {
+    width: 100%;
     background: transparent;
     border: none;
     color: var(--text-primary);

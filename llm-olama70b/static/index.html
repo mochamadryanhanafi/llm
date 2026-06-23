@@ -19,12 +19,6 @@
                 <h1>Dolphin<span class="highlight">AI</span></h1>
             </div>
             <p class="subtitle">Powered by Llama3</p>
-            <div class="model-selector-container">
-                <select id="model-selector" class="model-selector">
-                    <option value="dolphin-llama3:8b">🚀 Cepat (Dolphin 8B)</option>
-                    <option value="dolphin-llama3:70b">🧠 Pintar & Lambat (Dolphin 70B)</option>
-                </select>
-            </div>
         </header>
 
         <section id="chat-container" class="chat-container glass-panel">
@@ -39,7 +33,15 @@
 
         <section class="input-container glass-panel">
             <form id="chat-form" class="chat-form">
-                <textarea id="prompt-input" class="prompt-input" placeholder="Ketik pesan Anda di sini..." rows="1" autofocus></textarea>
+                <div class="input-wrapper">
+                    <textarea id="prompt-input" class="prompt-input" placeholder="Ketik pesan Anda di sini..." rows="1" autofocus></textarea>
+                    <div class="model-selector-container">
+                        <select id="model-selector" class="model-selector bottom-selector">
+                            <option value="dolphin-llama3:8b">🚀 Cepat (Dolphin 8B)</option>
+                            <option value="dolphin-llama3:70b">🧠 Pintar & Lambat (Dolphin 70B)</option>
+                        </select>
+                    </div>
+                </div>
                 <button type="submit" id="send-btn" class="send-btn">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="22" y1="2" x2="11" y2="13"></line>
