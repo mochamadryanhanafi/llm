@@ -30,7 +30,13 @@ func main() {
 
 	// === 4. Router Setup ===
 	mux := http.NewServeMux()
+	
+	// Daftarkan API routes
 	llmHttp.NewLLMHandler(mux, uc)
+
+	// Daftarkan Static File Server untuk Frontend UI
+	fs := http.FileServer(http.Dir("./static"))
+	mux.Handle("/", fs)
 
 	// === 5. Start HTTP Server ===
 	port := ":8080"

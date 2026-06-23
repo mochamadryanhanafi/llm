@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolphin AI Assistant</title>
+    <meta name="description" content="AI Assistant berbasis Dolphin Llama3 70B">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo-container">
+                <div class="glow-orb"></div>
+                <h1>Dolphin<span class="highlight">AI</span></h1>
+            </div>
+            <p class="subtitle">Powered by Llama3 70B</p>
+        </header>
+
+        <section id="chat-container" class="chat-container glass-panel">
+            <div id="chat-log" class="chat-log">
+                <!-- Pesan pembuka -->
+                <div class="message ai-message">
+                    <div class="avatar">AI</div>
+                    <div class="bubble">Halo! Saya Dolphin AI, asisten virtual Anda. Ada yang bisa saya bantu hari ini?</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="input-container glass-panel">
+            <form id="chat-form" class="chat-form">
+                <textarea id="prompt-input" class="prompt-input" placeholder="Ketik pesan Anda di sini..." rows="1" autofocus></textarea>
+                <button type="submit" id="send-btn" class="send-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
