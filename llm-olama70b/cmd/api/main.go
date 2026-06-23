@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
 	llmHttp "llm-api/internal/llm/delivery/http"
@@ -13,9 +14,11 @@ import (
 
 func main() {
 	// === 1. Konfigurasi ===
-	// Ganti IP ini dengan IP Publik atau Private dari VM Oracle Anda
-	vmIP := "127.0.0.1"
-	ollamaBaseURL := fmt.Sprintf("http://%s:11434", vmIP)
+	// Ambil Ollama URL dari environment variable, default ke localhost
+	ollamaBaseURL := os.Getenv("OLLAMA_URL")
+	if ollamaBaseURL == "" {
+		ollamaBaseURL = "http://127.0.0.1:11434"
+	}
 
 	// === 2. Infrastruktur ===
 	// Inisialisasi HTTP Client dengan timeout
