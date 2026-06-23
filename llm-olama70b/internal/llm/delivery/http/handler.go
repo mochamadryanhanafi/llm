@@ -2,6 +2,7 @@ package http
 
 import (
 	"encoding/json"
+	"log"
 	"net/http"
 
 	"llm-api/internal/domain"
@@ -50,6 +51,7 @@ func (h *LLMHandler) Chat(w http.ResponseWriter, r *http.Request) {
 	// Teruskan request ke layer Usecase
 	resp, err := h.usecase.Chat(r.Context(), &req)
 	if err != nil {
+		log.Printf("[ERROR] Failed to process chat: %v\n", err)
 		w.WriteHeader(http.StatusInternalServerError)
 		json.NewEncoder(w).Encode(map[string]string{"error": "Failed to process chat: " + err.Error()})
 		return

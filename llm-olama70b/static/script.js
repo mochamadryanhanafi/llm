@@ -56,7 +56,12 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             if (!response.ok) {
-                throw new Error('Gagal menghubungi server');
+                let errorMsg = 'Gagal menghubungi server';
+                try {
+                    const errData = await response.json();
+                    if (errData.error) errorMsg = errData.error;
+                } catch(e) {}
+                throw new Error(errorMsg);
             }
 
             const data = await response.json();
